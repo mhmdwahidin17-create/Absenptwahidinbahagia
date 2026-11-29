@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Absensi &amp; Gaji Karyawan</title>
+<style>
+:root{--bg:#f3faf5;--card:#fff;--tx:#12301e;--mu:#5b7a67;--bd:#d6eadc;--ac:#16a34a;--ac2:#15803d;--soft:#dcf5e4;--wa:#c2410c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a12;--card:#13241a;--tx:#e8f6ec;--mu:#8fb09b;--bd:#234031;--ac:#22c55e;--ac2:#16a34a;--soft:#1b3326;--wa:#fb923c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a12;--card:#13241a;--tx:#e8f6ec;--mu:#8fb09b;--bd:#234031;--ac:#22c55e;--ac2:#16a34a;--soft:#1b3326;--wa:#fb923c;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+header input{font:inherit;border:0;border-radius:8px;padding:6px 8px;background:#fff;color:#12301e}
+.vp{flex:1;overflow:hidden;min-height:0}
+.track{display:flex;width:400%;height:100%;transition:transform .35s ease}
+.s{width:25%;height:100%;overflow-y:auto;padding:14px}
+h2{font-size:17px;margin:0 0 12px;color:var(--ac2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:14px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.c small{color:var(--mu);display:block}.c b{font-size:18px}
+.big{background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff;border:0}.big small{color:#e3fbe9}.big b{font-size:24px}
+.bar{display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--soft);margin:8px 0}
+.bar i{display:block;height:100%}
+.leg{display:flex;gap:12px;flex-wrap:wrap;color:var(--mu);font-size:13px}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--k);margin-right:5px}
+input.q{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px;width:100%;margin-bottom:10px}
+.wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{background:var(--soft);color:var(--ac2);font-size:12px;text-transform:uppercase;position:sticky;top:0}
+td input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:4px 6px;width:64px}
+td input.n{width:170px}
+.r{text-align:right}.w{color:var(--wa)}.g{font-weight:600;color:var(--ac2)}
+tfoot td{font-weight:700;background:var(--soft)}
+button{font:inherit;border:0;border-radius:10px;padding:8px 14px;background:var(--ac);color:#fff;cursor:pointer}
+button.o{background:var(--card);color:var(--ac2);border:1px solid var(--bd)}
+ul{padding-left:18px;color:var(--tx)}li{margin-bottom:6px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;background:var(--card);border-top:1px solid var(--bd)}
+.tabs{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.tabs button{background:var(--soft);color:var(--ac2);padding:6px 10px;font-size:13px}
+.tabs button.on{background:var(--ac);color:#fff}
+.aksi{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+header .aksi button{background:#fff;color:#15803d;padding:6px 10px;font-size:13px}
+header .aksi button:disabled{opacity:.55;cursor:default}
+header .aksi button.dirty{background:#fde047;color:#422006;font-weight:600}
+#msg{font-weight:600}
+#login{display:none;flex:1;align-items:center;justify-content:center;padding:16px;background:linear-gradient(160deg,var(--soft),var(--bg))}
+body.locked #login{display:flex}
+body.locked header,body.locked .vp,body.locked nav{display:none}
+.lb{width:100%;max-width:340px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px;box-shadow:0 8px 30px rgba(22,163,74,.15)}
+.lb h1{font-size:19px;margin:0 0 4px;color:var(--ac2)}
+.lb p{margin:0 0 14px;color:var(--mu);font-size:13px}
+.lb label{display:block;font-size:13px;color:var(--mu);margin-bottom:10px}
+.lb input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:9px;width:100%;margin-top:4px}
+.lb button{width:100%;margin-top:4px}
+#lerr{color:var(--wa);font-size:13px;min-height:18px;margin:2px 0 8px}
+.ir{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}#ims{font-size:13px;color:var(--ac2);font-weight:600}
+.hint{font-size:12px;color:var(--mu);margin:0 0 10px}
+.btnl{display:inline-block;background:var(--ac);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
+button.cal{background:none;padding:0 2px;font-size:14px;border:0}
+.md{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;align-items:center;justify-content:center;padding:14px}.md.on{display:flex}
+.mb{background:var(--card);border-radius:16px;padding:16px;width:100%;max-width:420px;max-height:90%;overflow-y:auto}
+.mb h3{margin:0 0 4px;font-size:16px;color:var(--ac2)}#ms{font-size:13px;color:var(--mu);margin-bottom:10px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}.cg b{font-size:11px;text-align:center;color:var(--mu)}
+.dy{padding:4px 0;font-size:14px;border-radius:8px;background:var(--soft);color:var(--tx);display:flex;flex-direction:column;align-items:center;line-height:1.15}.dy small{font-size:9px}
+.dy.M{background:#16a34a;color:#fff}.dy.I{background:#84cc16;color:#1a2e05}.dy.S{background:#facc15;color:#422006}.dy.A{background:#f97316;color:#fff}.dy.L{background:var(--bd);color:var(--mu);opacity:.7;cursor:default}
+</style>
+</head>
+<body class="locked">
+<div id="login"><form class="lb" id="lf" autocomplete="off">
+<h1>👷 Login Staf HRD</h1><p>Hanya staf HRD yang boleh masuk.</p>
+<label>Nama<input id="ln" placeholder="Contoh: Yuni" autocomplete="username"></label>
+<label>NIK<input id="lk" type="password" inputmode="numeric" placeholder="Masukkan NIK" autocomplete="current-password"></label>
+<div id="lerr"></div><button type="submit">Masuk</button>
+</form></div>
+<header><h1>👷 Absensi &amp; Gaji Karyawan</h1>
+<div class="aksi"><label>Bulan <input type="month" id="bln"></label><span id="usr"></span><span id="msg"></span><button id="simpan" disabled>Simpan Perubahan</button><button id="keluar">Keluar</button></div></header>
+<div class="vp"><div class="track" id="tr">
+
+<section class="s">
+  <h2>1. Ringkasan</h2><p id="tgl" class="hint" style="margin-top:-6px"></p>
+  <div class="grid" id="info"></div>
+  <div class="c"><small>Komposisi kehadiran semua karyawan</small>
+    <div class="bar" id="bar"></div>
+    <div class="leg" id="leg"></div></div>
+</section>
+
+<section class="s">
+  <h2>2. Data Absensi</h2>
+  <div class="ir"><label class="btnl" for="fl">📂 Impor dari File</label><input type="file" id="fl" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none"><span id="ims"></span></div>
+  <p class="hint">Kolom file: NIK, Nama, Masuk, Izin, Sakit (Masuk, Izin, Sakit boleh kosong). Format Excel (.xlsx, .xls) atau .csv. Tekan 📅 di tiap baris untuk melihat absensi per tanggal.</p>
+  <input class="q" id="cari" placeholder="Cari NIK / nama">
+  <div class="wrap"><table>
+    <thead><tr><th>No</th><th>NIK</th><th>Nama</th><th>Masuk</th><th>Izin</th><th>Sakit</th><th>Alpa</th><th class="r">Gaji</th></tr></thead>
+    <tbody id="tb"></tbody>
+    <tfoot><tr><td colspan="3">Total</td><td id="tm"></td><td id="ti"></td><td id="ts"></td><td id="ta"></td><td class="r" id="tg"></td></tr></tfoot>
+  </table></div>
+</section>
+
+<section class="s">
+  <h2>3. Rekap Gaji Bulanan</h2>
+  <div style="margin-bottom:10px"><button class="o" id="urut">Urutkan: nomor</button></div>
+  <div class="wrap"><table style="min-width:520px">
+    <thead><tr><th>No</th><th>NIK</th><th>Nama</th><th>Masuk</th><th class="r">Gaji</th></tr></thead>
+    <tbody id="tg2"></tbody>
+    <tfoot><tr><td colspan="3">Total gaji</td><td id="gm"></td><td class="r" id="gg"></td></tr></tfoot>
+  </table></div>
+</section>
+
+<section class="s">
+  <h2>4. Aturan Perhitungan</h2>
+  <div class="c"><ul>
+    <li>Jumlah karyawan: <b id="nk">100</b>. Tambah karyawan lewat Impor File di slide 2.</li>
+    <li>Hari Minggu adalah libur dan tidak dihitung hari kerja.</li>
+    <li>Hari kerja = hari dalam bulan dikurangi Minggu.</li>
+    <li>Gaji = jumlah masuk × <b>Rp 82.500</b> per hari.</li>
+    <li>Izin, sakit, dan alpa tidak dibayar. Alpa = hari kerja − masuk − izin − sakit.</li>
+    <li>Ubah Masuk, Izin, Sakit di slide 2; semua slide ikut terhitung ulang.</li>
+    <li>Data tersimpan di browser perangkatmu.</li>
+  </ul></div>
+</section>
+
+</div></div>
+<div class="md" id="md"><div class="mb"><h3 id="mt"></h3><div id="ms"></div><div class="cg" id="mg"></div><p class="hint">Ketuk tanggal untuk mengubah: Masuk → Izin → Sakit → Alpa. Hari Minggu libur.</p><button id="mc" style="width:100%">Selesai</button></div></div>
+<nav><button class="o" id="prev">‹</button><div class="tabs" id="tabs"></div><button id="next">›</button></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const RATE=82500,N=100;
+const depan=["Budi","Siti","Agus","Dewi","Andi","Rina","Joko","Sri","Eko","Yuni","Dedi","Wati","Hendra","Lestari","Rudi","Fitri","Bambang","Nur","Slamet","Ayu"];
+const belakang=["Santoso","Wijaya","Pratama","Hidayat","Saputra"];
+const emp=[];
+for(let i=0;i<N;i++) emp.push({nik:"3201"+String(i+1).padStart(12,"0"),nama:depan[i%20]+" "+belakang[Math.floor(i/20)]});
+const data={};
+const $=id=>document.getElementById(id);
+const rp=n=>"Rp "+n.toLocaleString("id-ID");
+const bl=$("bln"),now=new Date();
+bl.value=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+try{const s=localStorage.getItem("absensi-karyawan");if(s){const o=JSON.parse(s);Object.assign(data,o.data||{});if(o.emp&&o.emp.length)emp.splice(0,emp.length,...o.emp);else(o.names||[]).forEach((n,i)=>{if(emp[i]&&n)emp[i].nama=n})}}catch(e){}
+let dirty=false;
+function ui(){$("simpan").disabled=!dirty;$("simpan").classList.toggle("dirty",dirty);$("msg").textContent=dirty?"● Belum disimpan":""}
+function simpan(){dirty=true;ui()}
+function simpanSekarang(){try{localStorage.setItem("absensi-karyawan",JSON.stringify({data,emp}))}catch(e){}dirty=false;ui();$("msg").textContent="✓ Tersimpan";setTimeout(()=>{if(!dirty)$("msg").textContent=""},2500)}
+function hari(key){const [y,m]=key.split("-").map(Number),tot=new Date(y,m,0).getDate();let min=0;for(let d=1;d<=tot;d++)if(new Date(y,m-1,d).getDay()===0)min++;return{tot,min,kerja:tot-min}}
+function seed(a){let x=a%2147483647;return()=>(x=x*48271%2147483647)/2147483647}
+function rec(key){if(data[key]){const o=data[key],h=hari(key);emp.forEach(e=>{if(!o[e.nik])o[e.nik]={m:h.kerja,i:0,s:0}});return o}const h=hari(key),r=seed(Number(key.replace("-",""))),o={};
+  emp.forEach(e=>{const iz=Math.floor(r()*r()*3),sk=Math.floor(r()*r()*3);o[e.nik]={m:h.kerja-iz-sk,i:iz,s:sk}});return data[key]=o}
+let urut=false;
+function ringkas(key){
+  const h=hari(key),o=rec(key);let M=0,I=0,S=0,A=0;
+  const bn=new Date(+key.slice(0,4),+key.slice(5,7)-1,1).toLocaleDateString("id-ID",{month:"long",year:"numeric"});
+  $("tgl").textContent="Hari ini: "+new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · Periode: 1–"+h.tot+" "+bn;
+  $("nk").textContent=emp.length;
+  emp.forEach(e=>{const v=o[e.nik];M+=v.m;I+=v.i;S+=v.s;A+=Math.max(0,h.kerja-v.m-v.i-v.s)});
+  $("tm").textContent=M;$("ti").textContent=I;$("ts").textContent=S;$("ta").textContent=A;$("tg").textContent=rp(M*RATE);
+  $("gm").textContent=M;$("gg").textContent=rp(M*RATE);
+  $("info").innerHTML=`<div class="c big" style="grid-column:1/-1"><small>Total gaji bulan ini</small><b>${rp(M*RATE)}</b></div>`+
+   [["Hari dalam bulan",h.tot],["Libur Minggu",h.min],["Hari kerja",h.kerja],["Karyawan",emp.length],["Total masuk",M],["Total izin",I],["Total sakit",S],["Total alpa",A]]
+   .map(k=>`<div class="c"><small>${k[0]}</small><b>${k[1]}</b></div>`).join("");
+  const T=M+I+S+A||1,seg=[["Masuk",M,"#16a34a"],["Izin",I,"#84cc16"],["Sakit",S,"#facc15"],["Alpa",A,"#f97316"]];
+  $("bar").innerHTML=seg.map(s=>`<i style="width:${s[1]/T*100}%;background:${s[2]}"></i>`).join("");
+  $("leg").innerHTML=seg.map(s=>`<span style="--k:${s[2]}">${s[0]} ${(s[1]/T*100).toFixed(1)}%</span>`).join("");
+}
+function gajiTabel(key){
+  const o=rec(key);let idx=emp.map((e,i)=>i);
+  if(urut)idx.sort((a,b)=>o[emp[b].nik].m-o[emp[a].nik].m||a-b);
+  $("tg2").innerHTML=idx.map(i=>{const e=emp[i],v=o[e.nik];return`<tr><td>${i+1}</td><td>${e.nik}</td><td>${e.nama}</td><td>${v.m}</td><td class="r g">${rp(v.m*RATE)}</td></tr>`}).join("");
+}
+function render(){
+  const key=bl.value;if(!key)return;
+  const h=hari(key),o=rec(key),q=$("cari").value.toLowerCase();let html="";
+  emp.forEach((e,i)=>{
+    if(q&&!(e.nik.includes(q)||e.nama.toLowerCase().includes(q)))return;
+    const v=o[e.nik],a=Math.max(0,h.kerja-v.m-v.i-v.s);
+    html+=`<tr data-i="${i}"><td>${i+1} <button class="cal" data-cal="${i}" title="Absensi per tanggal">📅</button></td><td>${e.nik}</td><td><input class="n" data-f="nama" value="${e.nama}"></td>
+<td><input type="number" min="0" max="${h.kerja}" data-f="m" value="${v.m}"></td>
+<td><input type="number" min="0" max="${h.kerja}" data-f="i" value="${v.i}"></td>
+<td><input type="number" min="0" max="${h.kerja}" data-f="s" value="${v.s}"></td>
+<td class="${a?'w':''}" data-a>${a}</td><td class="r g" data-g>${rp(v.m*RATE)}</td></tr>`;
+  });
+  $("tb").innerHTML=html||'<tr><td colspan="8">Tidak ada data</td></tr>';
+  ringkas(key);gajiTabel(key);
+}
+$("tb").addEventListener("input",ev=>{
+  const inp=ev.target,tr=inp.closest("tr"),e=emp[tr.dataset.i],f=inp.dataset.f;
+  if(f==="nama"){e.nama=inp.value;simpan();gajiTabel(bl.value);return}
+  const key=bl.value,h=hari(key),v=rec(key)[e.nik];
+  v[f]=Math.min(h.kerja,Math.max(0,parseInt(inp.value)||0));delete v.d;
+  const a=Math.max(0,h.kerja-v.m-v.i-v.s),ca=tr.querySelector("[data-a]");
+  ca.textContent=a;ca.className=a?"w":"";tr.querySelector("[data-g]").textContent=rp(v.m*RATE);
+  ringkas(key);gajiTabel(key);simpan();
+});
+bl.addEventListener("change",render);
+$("cari").addEventListener("input",render);
+$("urut").addEventListener("click",()=>{urut=!urut;$("urut").textContent="Urutkan: "+(urut?"gaji tertinggi":"nomor");gajiTabel(bl.value)});
+
+const names=["ringkasan","absensi","gaji","aturan"],labels=["Ringkasan","Absensi","Gaji","Aturan"];
+let cur=0;
+$("tabs").innerHTML=labels.map((l,i)=>`<button data-i="${i}">${l}</button>`).join("");
+function go(i){
+  cur=Math.max(0,Math.min(3,i));
+  $("tr").style.transform=`translateX(${-cur*25}%)`;
+  [...$("tabs").children].forEach((b,k)=>b.classList.toggle("on",k===cur));
+  $("prev").style.visibility=cur?"visible":"hidden";$("next").style.visibility=cur<3?"visible":"hidden";
+  try{history.replaceState(null,"","#"+names[cur])}catch(e){}
+}
+$("tabs").addEventListener("click",e=>{if(e.target.dataset.i)go(+e.target.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+addEventListener("hashchange",()=>{const k=names.indexOf(location.hash.slice(1));if(k>=0)go(k)});
+let sx=null,sy=null;
+$("tr").addEventListener("touchstart",e=>{if(e.target.closest(".wrap"))return sx=null;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$("tr").addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));sx=null});
+const HRD=[{n:"Yuni",k:"12345"},{n:"Adi",k:"123456"},{n:"Wahidin",k:"1234567"}];
+function masuk(u){
+  document.body.classList.remove("locked");$("usr").textContent="👤 "+u.n;
+  try{sessionStorage.setItem("hrd-user",u.n)}catch(e){}
+  render();const k0=names.indexOf(location.hash.slice(1));go(k0>=0?k0:0);
+}
+$("lf").addEventListener("submit",ev=>{
+  ev.preventDefault();
+  const n=$("ln").value.trim().toLowerCase(),k=$("lk").value.trim();
+  const u=HRD.find(x=>x.n.toLowerCase()===n&&x.k===k);
+  if(u){$("lerr").textContent="";$("lk").value="";masuk(u)}
+  else $("lerr").textContent="Nama atau NIK salah. Hanya staf HRD yang boleh masuk.";
+});
+$("simpan").addEventListener("click",simpanSekarang);
+$("keluar").addEventListener("click",()=>{
+  if(dirty){$("msg").textContent="Simpan perubahan dulu sebelum keluar";return}
+  try{sessionStorage.removeItem("hrd-user")}catch(e){}
+  document.body.classList.add("locked");$("ln").value="";
+});
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+let cal=null;
+function dArr(key,v){
+  if(v.d)return v.d;const h=hari(key),[y,m]=key.split("-").map(Number),d=[];let M=v.m,I=v.i,S=v.s;
+  for(let t=1;t<=h.tot;t++){if(new Date(y,m-1,t).getDay()===0){d.push("L");continue}
+    if(M>0){d.push("M");M--}else if(I>0){d.push("I");I--}else if(S>0){d.push("S");S--}else d.push("A")}
+  return v.d=d}
+function gambarCal(){
+  const key=bl.value,e=emp[cal],v=rec(key)[e.nik],d=dArr(key,v),[y,m]=key.split("-").map(Number),first=new Date(y,m-1,1).getDay();
+  const nm={M:"Masuk",I:"Izin",S:"Sakit",A:"Alpa",L:"Libur"};
+  let html=["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map(x=>`<b>${x}</b>`).join("")+"<i></i>".repeat(first);
+  d.forEach((s,k)=>{html+=`<button class="dy ${s}" data-d="${k}"${s==="L"?" disabled":""}>${k+1}<small>${nm[s]}</small></button>`});
+  $("mg").innerHTML=html;
+  $("mt").textContent=e.nama+" · "+new Date(y,m-1,1).toLocaleDateString("id-ID",{month:"long",year:"numeric"});
+  $("ms").textContent=`Masuk ${v.m} · Izin ${v.i} · Sakit ${v.s} · Gaji ${rp(v.m*RATE)}`;
+}
+$("tb").addEventListener("click",ev=>{const b=ev.target.closest("[data-cal]");if(b){cal=+b.dataset.cal;gambarCal();$("md").classList.add("on")}});
+$("mg").addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-d]");if(!b)return;
+  const v=rec(bl.value)[emp[cal].nik],d=v.d,k=+b.dataset.d;
+  d[k]={M:"I",I:"S",S:"A",A:"M"}[d[k]];
+  v.m=d.filter(x=>x==="M").length;v.i=d.filter(x=>x==="I").length;v.s=d.filter(x=>x==="S").length;
+  simpan();gambarCal();render();
+});
+$("mc").onclick=()=>$("md").classList.remove("on");
+$("md").addEventListener("click",ev=>{if(ev.target.id==="md")$("md").classList.remove("on")});
+
+$("fl").addEventListener("change",async ev=>{
+  const f=ev.target.files[0];if(!f)return;const ms=$("ims");
+  try{
+    let rows;const csv=/\.(csv|txt|tsv)$/i.test(f.name);
+    if(csv){const t=(await f.text()).replace(/^\uFEFF/,""),L=t.split(/\r?\n/).filter(x=>x.trim()),dl=[";","\t"].reduce((a,c)=>L[0].split(c).length>L[0].split(a).length?c:a,",");rows=L.map(x=>x.split(dl).map(c=>c.replace(/^"|"$/g,"").trim()))}else{if(typeof XLSX==="undefined")throw new Error("pustaka Excel gagal dimuat. Simpan file sebagai .csv lalu coba lagi");const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});
+    rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:""})}
+    const col={nik:0,nama:1,m:2,i:3,s:4};let start=0;
+    const hd=(rows[0]||[]).map(x=>String(x).trim().toLowerCase());
+    if(hd.includes("nik")||hd.includes("nama")){start=1;[["nik","nik"],["nama","nama"],["masuk","m"],["izin","i"],["sakit","s"]].forEach(([h,k])=>{const j=hd.indexOf(h);if(j>=0)col[k]=j})}
+    const key=bl.value,h=hari(key),o=rec(key);let tambah=0,ubah=0,lewat=0;
+    const num=x=>{const n=parseInt(String(x).trim());return isNaN(n)?null:Math.min(h.kerja,Math.max(0,n))};
+    rows.slice(start).forEach(r=>{
+      const nik=String(r[col.nik]??"").trim(),nama=String(r[col.nama]??"").trim();
+      if(!nik){lewat++;return}
+      let e=emp.find(x=>x.nik===nik);
+      if(!e){if(!nama){lewat++;return}e={nik,nama};emp.push(e);o[nik]={m:h.kerja,i:0,s:0};tambah++}
+      else{if(nama)e.nama=nama;ubah++}
+      const v=o[nik],m=num(r[col.m]),i=num(r[col.i]),s=num(r[col.s]);
+      if(m!==null)v.m=m;if(i!==null)v.i=i;if(s!==null)v.s=s;
+      if(v.m+v.i+v.s>h.kerja)v.m=Math.max(0,h.kerja-v.i-v.s);
+      if(m!==null||i!==null||s!==null)delete v.d;
+    });
+    simpan();render();
+    ms.textContent=`${tambah} karyawan ditambah, ${ubah} diperbarui`+(lewat?`, ${lewat} baris dilewati`:"")+". Tekan Simpan Perubahan.";
+  }catch(err){ms.textContent="Gagal membaca file: "+err.message}
+  ev.target.value="";
+});
+try{const s=sessionStorage.getItem("hrd-user");const u=HRD.find(x=>x.n===s);if(u)masuk(u)}catch(e){}
+</script>
+</body>
+</html>
